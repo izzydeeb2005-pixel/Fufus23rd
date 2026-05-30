@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Fufu 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins,sans-serif;
+background:linear-gradient(135deg,#ffe4ec,#ffd6eb,#fff0f5);
+overflow:hidden;
+text-align:center;
+}
+
+/* AUDIO */
+audio{
+display:none;
+}
+
+/* PAGES */
+.page{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+transition:.8s;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+transform:scale(.95);
+}
+
+/* CARD */
+.card{
+background:white;
+width:100%;
+max-width:420px;
+padding:30px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+/* TEXT */
+h1{
+font-family:'Great Vibes',cursive;
+color:#ff4f88;
+font-size:3rem;
+margin-bottom:10px;
+}
+
+p{
+color:#444;
+line-height:1.6;
+}
+
+/* BUTTONS */
+button{
+padding:12px 24px;
+border:none;
+border-radius:999px;
+cursor:pointer;
+font-size:1rem;
+margin-top:15px;
+}
+
+.primary{
+background:#ff4f88;
+color:white;
+}
+
+.secondary{
+background:#eee;
+color:#ff4f88;
+position:absolute;
+}
+
+/* NO BUTTON */
+#noBtn{
+transition:.2s;
+}
+
+/* COUNTDOWN */
+#countdown{
+font-size:1.1rem;
+margin-top:15px;
+color:#ff4f88;
+font-weight:600;
+}
+
+/* CONFETTI */
+.confetti{
+position:fixed;
+font-size:22px;
+animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(720deg);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page" id="p1">
+<div class="card">
+<h1>Happy 23rd Birthday Fufu!!! 🎂</h1>
+<p>I hope this year is your best one yet ❤️</p>
+
+<button class="primary" onclick="startExperience()">
+Open Your Surprise 💌
+</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="p2">
+<div class="card">
+<h1>For Fufu 💖</h1>
+<p>
+Happy birthday Fufu ❤️<br><br>
+You make everything brighter just by being you.
+</p>
+
+<button class="primary" onclick="goNext()">Continue 💕</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="p3">
+<div class="card">
+
+<h1>Brunch Invite ☕</h1>
+
+<p>
+Would you come with me to<br><br>
+<strong>Angelo’s Café</strong><br>
+Sunday at 12:00 PM?
+</p>
+
+<div id="countdown"></div>
+
+<div style="height:160px; position:relative; margin-top:20px;">
+
+<button class="primary" id="yesBtn" onclick="yes()">YES 💖</button>
+<button class="secondary" id="noBtn">NO 😭</button>
+
+</div>
+
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page hidden" id="p4">
+<div class="card">
+
+<h1>YAY!!! 🎉</h1>
+
+<p>
+It’s a date 💕<br><br>
+Angelo’s Café — Sunday 12PM ☕🥞<br><br>
+
+💌 Happy 23rd birthday Fufu!!! I hope this year is your best ❤️
+</p>
+
+</div>
+</div>
+
+<script>
+
+const music = document.getElementById("music");
+
+/* START EVERYTHING (MUSIC MUST BE USER-CLICKED) */
+function startExperience(){
+music.play(); // required trigger for mobile
+
+document.getElementById("p1").classList.add("hidden");
+document.getElementById("p2").classList.remove("hidden");
+}
+
+function goNext(){
+document.getElementById("p2").classList.add("hidden");
+document.getElementById("p3").classList.remove("hidden");
+}
+
+/* COUNTDOWN (set to Sunday 12PM) */
+const target = new Date("May 31, 2026 12:00:00").getTime();
+
+setInterval(()=>{
+let now = new Date().getTime();
+let diff = target - now;
+
+let d = Math.floor(diff/(1000*60*60*24));
+let h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+let m = Math.floor((diff%(1000*60*60))/(1000*60));
+let s = Math.floor((diff%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML =
+`⏳ ${d}d ${h}h ${m}m ${s}s`;
+
+},1000);
+
+/* YES */
+function yes(){
+document.getElementById("p3").classList.add("hidden");
+document.getElementById("p4").classList.remove("hidden");
+
+/* confetti */
+for(let i=0;i<100;i++){
+setTimeout(()=>{
+let c=document.createElement("div");
+c.className="confetti";
+c.innerHTML=["🎉","💖","✨","🥳","💕"][Math.floor(Math.random()*5)];
+c.style.left=Math.random()*100+"vw";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),4000);
+},i*25);
+}
+}
+
+/* NO BUTTON ESCAPE */
+const noBtn=document.getElementById("noBtn");
+
+let dodge=0;
+
+noBtn.addEventListener("mouseover",move);
+noBtn.addEventListener("touchstart",move);
+
+function move(){
+dodge++;
+
+noBtn.style.left=Math.random()*80+"vw";
+noBtn.style.top=Math.random()*50+"vh";
+
+const phrases=["NO 😭","ARE YOU SURE?","pls 🥺","come on","last chance"];
+noBtn.innerText = phrases[Math.min(dodge,4)];
+
+noBtn.style.transform = `scale(${1 - dodge*0.1})`;
+}
+
+</script>
+
+</body>
+</html>
